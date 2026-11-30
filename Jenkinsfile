@@ -13,7 +13,7 @@ pipeline {
 
         stage("Checkout from SCM") {
                steps {
-                   git branch: 'main', credentialsId: 'github', url: 'https://github.com/Sree49/AWS-GitOps.git'
+                   git branch: 'main', credentialsId: 'github3', url: 'https://github.com/Sree49/AWS-GitOps.git'
                }
         }
 
@@ -35,7 +35,7 @@ pipeline {
                    git add deployment.yaml
                    git commit -m "Updated Deployment Manifest"
                 """
-                withCredentials([gitUsernamePassword(credentialsId: 'github', gitToolName: 'Default')]) {
+                withCredentials([gitUsernamePassword(credentialsId: 'github3', gitToolName: 'Default')]) {
                   sh "git push https://github.com/Sree49/AWS-GitOps.git main"
                 }
             }
